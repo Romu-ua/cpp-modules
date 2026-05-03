@@ -9,6 +9,6 @@ int main() {
   std::cout << std::endl;
   randomChump("random zombie");
   std::cout << std::endl;
-  
+
   delete tmp;
 }

@@ -1,17 +1,18 @@
 // Copyright 2026 hyamamot
-#ifndef CPP01_EX03_INCLUDE_WEAPON_HPP_
-#define CPP01_EX03_INCLUDE_WEAPON_HPP_
+#ifndef EX03_INCLUDE_WEAPON_HPP_
+#define EX03_INCLUDE_WEAPON_HPP_
 
 #include <string>
 
 class Weapon {
-  std::string type_;
-
  public:
   explicit Weapon(std::string type);
   ~Weapon();
   const std::string& getType() const;
   void setType(std::string type);
+
+ private:
+  std::string type_;
 };
 
-#endif  // CPP01_EX03_INCLUDE_WEAPON_HPP_
+#endif  // EX03_INCLUDE_WEAPON_HPP_

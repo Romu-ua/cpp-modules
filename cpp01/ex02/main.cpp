@@ -7,7 +7,6 @@ int main() {
   std::string* stringPTR = &str;
   std::string& stringREF = str;
 
-
   std::cout << "== address ==" << std::endl;
 
   std::cout << "&str: " << &str << std::endl;

@@ -4,7 +4,7 @@ TARGET		= weapon
 
 SRCS		= src/main.cpp src/Weapon.cpp src/HumanA.cpp src/HumanB.cpp 
 OBJS		= $(SRCS:.cpp=.o)
-INCLUDES	= 
+INCLUDES	= -I.
 LIBS		=
 
 all: $(TARGET)

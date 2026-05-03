@@ -4,7 +4,7 @@ TARGET		= sed
 
 SRCS		= main.cpp
 OBJS		= $(SRCS:.cpp=.o)
-INCLUDES	= 
+INCLUDES	= -I.
 LIBS		=
 
 all: $(TARGET)

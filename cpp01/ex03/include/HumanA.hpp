@@ -1,19 +1,20 @@
 // Copyright 2026 hyamamot
-#ifndef CPP01_EX03_INCLUDE_HUMANA_HPP_
-#define CPP01_EX03_INCLUDE_HUMANA_HPP_
+#ifndef EX03_INCLUDE_HUMANA_HPP_
+#define EX03_INCLUDE_HUMANA_HPP_
 
 #include <string>
 #include "include/Weapon.hpp"
 
 class HumanA {
-  Weapon& w_;
-  std::string name_;
-
  public:
   HumanA(std::string name, Weapon& w);
   ~HumanA();
 
   void attack();
+
+ private:
+  Weapon& w_;
+  std::string name_;
 };
 
-#endif  // CPP01_EX03_INCLUDE_HUMANA_HPP_
+#endif  // EX03_INCLUDE_HUMANA_HPP_

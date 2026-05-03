@@ -1,17 +1,18 @@
 // Copyright 2026 hyamamot
-#ifndef CPP01_EX05_INCLUDE_HARL_HPP_
-#define CPP01_EX05_INCLUDE_HARL_HPP_
+#ifndef EX05_INCLUDE_HARL_HPP_
+#define EX05_INCLUDE_HARL_HPP_
 
 #include <string>
 
 class Harl {
+ public:
+  void complain(std::string level);
+
+ private:
   void debug(void);
   void info(void);
   void warning(void);
   void error(void);
-
- public:
-  void complain(std::string level);
 };
 
-#endif  // CPP01_EX05_INCLUDE_HARL_HPP_
+#endif  // EX05_INCLUDE_HARL_HPP_

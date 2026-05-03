@@ -1,12 +1,10 @@
 // Copyright 2026 hyamamot
-#ifndef CPP01_EX01_INCLUDE_ZOMBIE_HPP_
-#define CPP01_EX01_INCLUDE_ZOMBIE_HPP_
+#ifndef EX01_INCLUDE_ZOMBIE_HPP_
+#define EX01_INCLUDE_ZOMBIE_HPP_
 
 #include <string>
 
 class Zombie {
-  std::string name_;
-
  public:
   Zombie();
   explicit Zombie(std::string name);
@@ -15,9 +13,12 @@ class Zombie {
   void SetName(std::string name);
 
   void announce(void);
+
+ private:
+  std::string name_;
 };
 
 // zombieHorde.cpp
 Zombie* zombieHorde(int N, std::string name);
 
-#endif  // CPP01_EX01_INCLUDE_ZOMBIE_HPP_
+#endif  // EX01_INCLUDE_ZOMBIE_HPP_
