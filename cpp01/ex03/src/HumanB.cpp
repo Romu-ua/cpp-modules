@@ -13,7 +13,7 @@ HumanB::~HumanB() {
 
 void HumanB::attack() {
   if (w_ && !w_->getType().empty()) {
-    std::cout << name_ << " attack with their " << w_->getType() << std::endl;
+    std::cout << name_ << " attacks with their " << w_->getType() << std::endl;
   } else {
     std::cout << name_ << " has no weapon" << std::endl;
   }

@@ -1,5 +1,6 @@
 // Copyright 2026 hyamamot
 #include <iostream>
+#include <cmath>
 #include "include/Fixed.hpp"
 
 int Fixed::getRawBits() const {

@@ -3,8 +3,10 @@
 #define EX02_INCLUDE_FIXED_H_
 
 #include <string>
+#include <ostream>
 
 class Fixed {
+ private:
   static const int fractional_ = 8;
   int raw_;
 
@@ -21,8 +23,6 @@ class Fixed {
   Fixed operator-(const Fixed& rhs) const;
   Fixed operator*(const Fixed& rhs) const;
   Fixed operator/(const Fixed& rhs) const;
-
-  friend std::ostream& operator<<(std::ostream& os, const Fixed& fixed);
 
   Fixed& operator++();
   Fixed& operator--();
@@ -47,5 +47,8 @@ class Fixed {
   float toFloat(void) const;
   int toInt(void) const;
 };
+
+std::ostream& operator<<(std::ostream& os, const Fixed& fixed);
+
 
 #endif  // EX02_INCLUDE_FIXED_H_

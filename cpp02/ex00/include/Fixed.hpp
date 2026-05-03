@@ -13,7 +13,7 @@ class Fixed {
   Fixed(const Fixed& other);
   ~Fixed();
 
-  void operator=(const Fixed& rhs);
+  Fixed& operator=(const Fixed& rhs);
 
   int getRawBits(void) const;
   void setRawBits(int const raw);

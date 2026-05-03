@@ -18,3 +18,20 @@ ScavTrap::~ScavTrap() {
 void ScavTrap::guardGate() {
   std::cout << "ScavTrap is now in Gate keeper mdoe." << std::endl;
 }
+
+void ScavTrap::attack(const std::string& target) {
+  if (energyPoint() <= 0) {
+    std::cout << "I tired to attack, but I didn't have enough enagy point !"
+              << std::endl;
+    return;
+  }
+  std::cout << "ClapTrap "
+            << name()
+            << " attacks "
+            << target
+            << ", causing "
+            << attackDamage()
+            << " ponts of damage!"
+            << std::endl;
+  setEnergyPoint(energyPoint() - 1);
+}

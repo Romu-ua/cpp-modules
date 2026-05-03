@@ -1,6 +1,6 @@
-CXX			= g++
+CXX= c++
 CXXFLAGS	= -std=c++98 -Wall -Wextra -Werror
-TARGET		= ex00
+TARGET		= pmergeme
 
 SRCS		= src/main.cpp
 OBJS		= $(SRCS:.cpp=.o)

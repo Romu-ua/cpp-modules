@@ -1,6 +1,6 @@
-CXX			= g++
+CXX			= c++
 CXXFLAGS	= -std=c++98 -pedantic-errors -Wall -Wextra -Werror
-TARGET		= ex01
+TARGET		= scavtrap
 
 SRCS		= src/main.cpp src/ClapTrap.cpp src/ScavTrap.cpp
 OBJS		= $(SRCS:.cpp=.o)

@@ -15,17 +15,24 @@ int main(int argc, char *argv[]) {
 
   std::fstream infile(infilename.c_str());
 
+  if (!infile.is_open()) {
+    std::cout << "input file is not open" << std::endl;
+    return 1;
+  }
+
   std::string outfilename = infilename + ".replace";
   std::ofstream outfile(outfilename.c_str());
+
 
   size_t pos;
 
   std::string line;
   while (std::getline(infile, line)) {
-    pos = line.find(s1);
-    if (pos != std::string::npos) {
-      line.erase(pos, s1.size());
-      line.insert(pos, s2);
+    while ((pos = line.find(s1)) != std::string::npos) {
+      if (pos != std::string::npos) {
+        line.erase(pos, s1.size());
+        line.insert(pos, s2);
+      }
     }
     outfile << line << std::endl;
   }

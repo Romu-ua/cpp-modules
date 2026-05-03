@@ -1,7 +1,6 @@
 // Copyright 2026 hyamamot
 #include <iostream>
 #include <string>
-#include <map>
 #include "include/Harl.hpp"
 
 void Harl::debug(void) {
@@ -21,7 +20,7 @@ void Harl::error(void) {
 }
 
 void Harl::complain(std::string level) {
-  std::string names[] = {"debug", "info", "warning", "error"};
+  std::string names[] = {"DEBUG", "INFO", "WARNING", "ERROR"};
   void (Harl::*funcs[])() = {
     &Harl::debug,
     &Harl::info,

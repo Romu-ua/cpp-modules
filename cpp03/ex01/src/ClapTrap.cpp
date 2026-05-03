@@ -3,12 +3,27 @@
 #include <iostream>
 #include <string>
 
-ClapTrap::ClapTrap(std::string name)
-  : name_(name),
-    hit_point_(10),
-    energy_point_(10),
-    attack_damage_(0) {
+ClapTrap::ClapTrap(std::string name) : name_(name), hit_point_(10), energy_point_(10), attack_damage_(0) {
   std::cout << "constructor" << std::endl;
+}
+
+ClapTrap::ClapTrap(const ClapTrap& other)
+  : name_(other.name_),
+    hit_point_(other.hit_point_),
+    energy_point_(other.energy_point_),
+    attack_damage_(other.attack_damage_)
+  {
+  std::cout << "copy constructor" << std::endl;
+}
+
+ClapTrap& ClapTrap::operator=(const ClapTrap& rhs) {
+  if (this != &rhs) {
+    name_ = rhs.name_;
+    hit_point_ = rhs.hit_point_;
+    energy_point_ = rhs.energy_point_;
+    attack_damage_ = rhs.attack_damage_;
+  }
+  return *this;
 }
 
 ClapTrap::~ClapTrap() {
@@ -16,6 +31,11 @@ ClapTrap::~ClapTrap() {
 }
 
 void ClapTrap::attack(const std::string& target) {
+  if (energy_point_ <= 0) {
+    std::cout << "I tired to attack, but I didn't have enough enagy point !"
+              << std::endl;
+    return;
+  }
   std::cout << "ClapTrap "
             << name_
             << " attacks "
@@ -24,6 +44,7 @@ void ClapTrap::attack(const std::string& target) {
             << attack_damage_
             << " ponts of damage!"
             << std::endl;
+  energy_point_ -= 1;
 }
 
 void ClapTrap::takeDamage(unsigned int amount) {
@@ -32,6 +53,12 @@ void ClapTrap::takeDamage(unsigned int amount) {
 }
 
 void ClapTrap::beRepaired(unsigned int amount) {
-  std::cout << "ClapTrap repaired " << amount << "hit point" << std::endl;
+  if (energy_point_ <= 0) {
+    std::cout << "I tired to repaire, but I didn't have enough enagy point !"
+              << std::endl;
+    return;
+  }
+  std::cout << "ClapTrap " << name_  <<  " was repaired " << amount << "hit point" << std::endl; 
   hit_point_ += amount;
+  energy_point_ -= 1;
 }

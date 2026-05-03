@@ -1,10 +1,10 @@
-CXX			= g++
+CXX			= c++
 CXXFLAGS	= -std=c++98 -pedantic-errors -Wall -Wextra -Werror
 TARGET		= sed
 
 SRCS		= main.cpp
 OBJS		= $(SRCS:.cpp=.o)
-INCLUDES	= -I.
+INCLUDES	= 
 LIBS		=
 
 all: $(TARGET)

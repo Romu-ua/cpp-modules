@@ -2,7 +2,6 @@
 #ifndef EX00_INCLUDE_CLAPTRAP_H_
 #define EX00_INCLUDE_CLAPTRAP_H_
 
-#include <iostream>
 #include <string>
 
 class ClapTrap {

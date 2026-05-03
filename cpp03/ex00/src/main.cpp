@@ -18,4 +18,9 @@ int main() {
   std::cout << bot1.hitPoint() << std::endl;
   bot1.beRepaired(42);
   std::cout << bot1.hitPoint() << std::endl;
+
+  std::cout << "----" << std::endl;
+  bot1.setEnergyPoint(0);
+  bot1.attack(enemy);
+  bot1.beRepaired(42);
 }

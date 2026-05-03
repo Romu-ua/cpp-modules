@@ -24,7 +24,8 @@ Fixed::~Fixed() {
   std::cout << "Destructor called" << std::endl;
 }
 
-void Fixed::operator=(const Fixed& rhs) {
+Fixed& Fixed::operator=(const Fixed& rhs) {
   std::cout << "Copy assignment operator called" << std::endl;
   setRawBits(rhs.getRawBits());
+  return *this;
 }

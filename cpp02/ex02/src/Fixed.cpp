@@ -1,5 +1,6 @@
 // Copyright 2026 hyamamot
 #include <iostream>
+#include <cmath>
 #include "include/Fixed.hpp"
 
 int Fixed::getRawBits() const {
@@ -46,21 +47,16 @@ Fixed Fixed::operator-(const Fixed& rhs) const {
 
 Fixed Fixed::operator*(const Fixed& rhs) const {
   Fixed result;
-  long tmp = this->getRawBits() * rhs.getRawBits();
+  long tmp = this->getRawBits() * static_cast<long>(rhs.getRawBits());
   result.setRawBits(tmp >> Fixed::fractional_);
   return result;
 }
 
 Fixed Fixed::operator/(const Fixed& rhs) const {
   Fixed result;
-  double tmp = this->getRawBits() << Fixed::fractional_;
+  double tmp = static_cast<long>(this->getRawBits() << Fixed::fractional_);
   result.setRawBits(tmp / rhs.getRawBits());
   return result;
-}
-
-std::ostream& operator<<(std::ostream& os, const Fixed& fixed) {
-  os << fixed.toFloat();
-  return os;
 }
 
 Fixed& Fixed::operator++() {
@@ -149,4 +145,9 @@ const Fixed& Fixed::max(const Fixed& lhs, const Fixed& rhs) {
   } else {
     return lhs;
   }
+}
+
+std::ostream& operator<<(std::ostream& os, const Fixed& fixed) {
+  os << fixed.toFloat();
+  return os;
 }

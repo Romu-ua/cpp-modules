@@ -1,4 +1,4 @@
-CXX			= g++
+CXX			= c++
 CXXFLAGS	= -std=c++98 -pedantic-errors -Wall -Wextra -Werror
 TARGET		= brain
 

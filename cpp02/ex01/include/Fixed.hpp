@@ -3,8 +3,10 @@
 #define EX01_INCLUDE_FIXED_H_
 
 #include <string>
+#include <ostream>
 
 class Fixed {
+ private:
   static const int fractional_ = 8;
   int raw_;
 

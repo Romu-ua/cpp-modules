@@ -2,7 +2,6 @@
 #ifndef EX00_INCLUDE_CLAPTRAP_HPP_
 #define EX00_INCLUDE_CLAPTRAP_HPP_
 
-#include <iostream>
 #include <string>
 
 class ClapTrap {
@@ -12,14 +11,16 @@ class ClapTrap {
   int attack_damage_;
 
  public:
+  ClapTrap();
   ClapTrap(std::string name);
+  ClapTrap(const ClapTrap& other);
+  ClapTrap& operator=(const ClapTrap& rhs);
   ~ClapTrap();
+
   void attack(const std::string& target);
   void takeDamage(unsigned int amount);
   void beRepaired(unsigned int amount);
 
-  // getterとsetterを定義する
-  // 可読性のために、定義もクラスの中に書く
   std::string name() const { return name_; }
   int hitPoint() const { return hit_point_; }
   int energyPoint() const { return energy_point_; }

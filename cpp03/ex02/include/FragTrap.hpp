@@ -5,8 +5,9 @@
 #include <iostream>
 #include <string>
 #include "ScavTrap.hpp"
+#include "include/ClapTrap.hpp"
 
-class FragTrap : public ScavTrap {
+class FragTrap : public ClapTrap {
  public:
   FragTrap(std::string name);
   ~FragTrap();

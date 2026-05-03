@@ -1,10 +1,10 @@
 // Copyright 2026 hyamamot
 #include <iostream>
 #include <string>
-#include "include/ScavTrap.hpp"
+#include "include/ClapTrap.hpp"
 #include "include/FragTrap.hpp"
 
-FragTrap::FragTrap(std::string name) : ScavTrap(name) {
+FragTrap::FragTrap(std::string name) : ClapTrap(name) {
   std::cout << "FragTrap constructor" << std::endl;
   setHitPoint(100);
   setEnergyPoint(100);
