@@ -1,6 +1,5 @@
 // Copyright 2026 hyamamot
 #include <iostream>
-#include <string>
 #include "include/Fixed.hpp"
 
 int main() {
@@ -20,6 +19,8 @@ int main() {
   std::cout << "c is " << c << std::endl;
   std::cout << "d is " << d << std::endl;
 
+  std::cout << "---" << std::endl;
+  
   std::cout << "a is " << a.toInt() << " as integer" << std::endl;
   std::cout << "b is " << b.toInt() << " as integer" << std::endl;
   std::cout << "c is " << c.toInt() << " as integer" << std::endl;

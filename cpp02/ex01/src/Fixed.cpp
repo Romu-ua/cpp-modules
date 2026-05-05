@@ -22,7 +22,7 @@ Fixed::Fixed(const int raw) {
 
 Fixed::Fixed(const float raw) {
   std::cout << "Float constructor called" << std::endl;
-  setRawBits(static_cast<int>(roundf(raw * (1 << Fixed::fractional_))));
+  raw_ = static_cast<int>(roundf(raw * (1 << Fixed::fractional_)));
 }
 
 Fixed::Fixed(const Fixed& other) {
@@ -46,9 +46,9 @@ std::ostream& operator<<(std::ostream& os, const Fixed& fixed) {
 }
 
 float Fixed::toFloat(void) const {
-  return static_cast<float>(getRawBits()) / (1<<fractional_);
+  return static_cast<float>(raw_) / (1<<fractional_);
 }
 
 int Fixed::toInt(void) const {
-  return getRawBits() >> fractional_;
+  return raw_ >> fractional_;
 }

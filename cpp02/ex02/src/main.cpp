@@ -1,10 +1,9 @@
 // Copyright 2026 hyamamot
 #include <iostream>
-#include <string>
 #include "include/Fixed.hpp"
 
 int main() {
-  std::cout << "pdf test" << std::endl;
+  std::cout << "-- pdf test --" << std::endl;
   Fixed a;
   Fixed const b(Fixed(5.05f) * Fixed(2));
 

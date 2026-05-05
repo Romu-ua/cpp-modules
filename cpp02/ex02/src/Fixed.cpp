@@ -54,7 +54,7 @@ Fixed Fixed::operator*(const Fixed& rhs) const {
 
 Fixed Fixed::operator/(const Fixed& rhs) const {
   Fixed result;
-  double tmp = static_cast<long>(this->getRawBits() << Fixed::fractional_);
+  double tmp = static_cast<long>(this->getRawBits()) << Fixed::fractional_;
   result.setRawBits(tmp / rhs.getRawBits());
   return result;
 }
@@ -104,7 +104,6 @@ bool Fixed::operator<=(const Fixed& rhs) const {
 bool Fixed::operator>=(const Fixed& rhs) const {
   return !(*this < rhs);
 }
-
 
 float Fixed::toFloat(void) const {
   return static_cast<float>(getRawBits()) / (1<<fractional_);

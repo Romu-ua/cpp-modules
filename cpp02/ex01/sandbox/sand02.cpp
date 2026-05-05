@@ -20,4 +20,7 @@ std::ostream& operator<<(std::ostream& os, const Fixed& f) {
 int main() {
   Fixed a(42);
   std::cout << a << std::endl;
+
+  std::cout << 10.0f << std::endl;
+  std::cout << 1234.56f << std::endl;
 }

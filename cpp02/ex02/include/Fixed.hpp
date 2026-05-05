@@ -1,15 +1,11 @@
 // Copyright 2026 hyamamot
-#ifndef EX02_INCLUDE_FIXED_H_
-#define EX02_INCLUDE_FIXED_H_
+#ifndef EX02_INCLUDE_FIXED_HPP_
+#define EX02_INCLUDE_FIXED_HPP_
 
 #include <string>
 #include <ostream>
 
 class Fixed {
- private:
-  static const int fractional_ = 8;
-  int raw_;
-
  public:
   Fixed();
   explicit Fixed(const int raw);
@@ -46,9 +42,13 @@ class Fixed {
 
   float toFloat(void) const;
   int toInt(void) const;
+
+ private:
+  static const int fractional_ = 8;
+  int raw_;
 };
 
 std::ostream& operator<<(std::ostream& os, const Fixed& fixed);
 
 
-#endif  // EX02_INCLUDE_FIXED_H_
+#endif  // EX02_INCLUDE_FIXED_HPP_
