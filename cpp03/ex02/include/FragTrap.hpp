@@ -2,14 +2,15 @@
 #ifndef EX02_INCLUDE_FRAGTRAP_HPP_
 #define EX02_INCLUDE_FRAGTRAP_HPP_
 
-#include <iostream>
 #include <string>
-#include "ScavTrap.hpp"
 #include "include/ClapTrap.hpp"
 
 class FragTrap : public ClapTrap {
  public:
-  FragTrap(std::string name);
+  FragTrap();
+  explicit FragTrap(std::string name);
+  FragTrap(const FragTrap& other);
+  FragTrap& operator=(const FragTrap& rhs);
   ~FragTrap();
 
   void highFivesGuys(void);

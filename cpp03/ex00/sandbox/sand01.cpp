@@ -43,7 +43,7 @@ void ClapTrap::attack(const std::string& target) {
             << target
             << ", causing "
             << attack_damage_
-            << " ponts of damage!"
+            << " points of damage!"
             << std::endl;
 }
 

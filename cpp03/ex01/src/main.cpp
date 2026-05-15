@@ -8,7 +8,7 @@ int main() {
   std::string enemy = "enemy";
 
   ScavTrap scavbot("scav bot1");
-  std::cout << "initialized" << std::endl;
+  std::cout << "-- initialized --" << std::endl;
   std::cout << "name: " << scavbot.name() << std::endl;
   std::cout << "hit point: " << scavbot.hitPoint() << std::endl;
   std::cout << "energy point: " << scavbot.energyPoint() << std::endl;
