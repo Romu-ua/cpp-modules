@@ -1,18 +1,22 @@
 // Copyright 2026 hyamamot
-#ifndef CPP_EX00_INCLUDE_WRONGANIMAL_HPP_
-#define CPP_EX00_INCLUDE_WRONGANIMAL_HPP_
+#ifndef CPP04_EX02_INCLUDE_WRONGANIMAL_HPP_
+#define CPP04_EX02_INCLUDE_WRONGANIMAL_HPP_
 
 #include <string>
 
 class WrongAnimal {
- protected:
-  std::string type_;
-
  public:
-  WrongAnimal(std::string type);
+  WrongAnimal();
+  explicit WrongAnimal(std::string type);
+  WrongAnimal(const WrongAnimal& other);
+  WrongAnimal& operator=(const WrongAnimal& rhs);
   virtual ~WrongAnimal();
 
-  void makeSound();
+  void makeSound() const;
+  std::string getType() const;
+
+ protected:
+  std::string type_;
 };
 
-#endif  // CPP_EX00_INCLUDE_WRONGANIMAL_HPP_
+#endif  // CPP04_EX02_INCLUDE_WRONGANIMAL_HPP_

@@ -18,59 +18,29 @@ int main() {
   delete dog;
   delete cat;
 
-  WrongAnimal* wcat = new WrongCat();
+  std::cout << "-- array test --" << std::endl;
+  Animal* animals[4];
 
-  wcat->makeSound();
-  
-  delete wcat;
+  for (int i = 0; i < 4 / 2; ++i) {
+    animals[i] = new Dog();
+  }
 
-  std::cout << "----" << std::endl;
+  for (int i = 4 / 2; i < 4; ++i) {
+    animals[i] = new Cat();
+  }
 
-  // Animalのポインターで、Dog, Catを半分ずつ入れるから、この定義になる。
-  // Animal* animal = new Dog[10]とかだと、delete [] を使う。
-  //Animal* animals[10];
+  for (int i = 0; i < 4; ++i) {
+    delete animals[i];
+  }
 
-  //for (int i = 0; i < 10 / 2; ++i) {
-  //  animals[i] = new Dog();
-  //}
-  
-  //for (int i = 10 / 2; i < 10; ++i) {
-  //  animals[i] = new Cat();
-  //}
-
-  //for (int i = 0; i < 10; ++i) {
-  //  delete animals[i];
-  //}
-
-  /*
-  Dog a;
-  Dog b = a;
-  この時、c++は自動コピーになる。
-  つまり、a.brain_ とb.brain_が指すbrainが同じになる。
-  polymorphismの練習でクラスのポインタで定義していると、シャローコピーは起きない。
-  単にインスタンス化した時に起こる。
-  */
-  //Dog dog1;
-  //Dog dog2 = dog1;
-
-  //if (dog1.getBrainPtr() == dog2.getBrainPtr()) {
-  //  std::cout << "same object" << std::endl;
-  //}
-  // 出力を確認した。
-  // こうすると、デストラクタが呼ばれた時に、同じBrainをdeleteしているので、double freeになる。
-  // 自動コピーは b = aと b(a)の時に起こるので、
-  // コピーコンストラクタと、=の演算子オーバーロードが必要。
-  // だから、入門書に演算子オーバーロードが乗っているのか。
-
-  std::cout << "deep copy test" << std::endl;
+  std::cout << "-- deep copy test --" << std::endl;
   Cat cat1;
-  Cat cat2 = cat1;
-}
+  Cat cat2;
 
-/*
-クラスがnew delete メモリ管理をするなら、
-destructor,
-copy constructor
-copy assignment operator
-の全てを実装するというrule of threeがあるらしい。
-*/
+  cat1 = cat2;
+
+  Dog dog1;
+  Dog dog2;
+
+  dog2 = dog1;
+}

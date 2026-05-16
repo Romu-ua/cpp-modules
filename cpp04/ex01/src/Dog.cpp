@@ -3,21 +3,32 @@
 #include <string>
 #include "include/Animal.hpp"
 #include "include/Dog.hpp"
+#include "include/Brain.hpp"
 
 Dog::Dog() : Animal("Dog") {
-  std::cout << "Dog constructor" << std::endl;
+  std::cout << "Dog: default constructor" << std::endl;
   brain_ = new Brain();
 }
 
+Dog::Dog(const Dog& other) : Animal(other) {
+  std::cout << "Dog: copy constructor" << std::endl;
+  brain_ = new Brain(*other.brain_);
+}
+
+Dog& Dog::operator=(const Dog& rhs) {
+  std::cout << "Dog: copy assignment operator" << std::endl;
+  if (this != & rhs) {
+    Animal::operator=(rhs);
+    *brain_ = *rhs.brain_;
+  }
+  return *this;
+}
+
 Dog::~Dog() {
-  std::cout << "Dog desturctor" << std::endl;
+  std::cout << "Dog: desturctor" << std::endl;
   delete brain_;
 }
 
-void Dog::makeSound() {
-  std::cout << "wan wawa wan waf" << std::endl;
-}
-
-Brain* Dog::getBrainPtr() {
-  return brain_;
+void Dog::makeSound() const {
+  std::cout << "Woof! I am dog. You are my best friend!" << std::endl;
 }

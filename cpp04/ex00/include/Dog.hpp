@@ -1,21 +1,18 @@
 // Copyright 2026 hyamamot
-#ifndef CPP_EX00_INCLUDE_DOG_HPP_
-#define CPP_EX00_INCLUDE_DOG_HPP_
+#ifndef CPP04_EX00_INCLUDE_DOG_HPP_
+#define CPP04_EX00_INCLUDE_DOG_HPP_
 
 #include <string>
 #include "include/Animal.hpp"
-#include "include/Brain.hpp"
 
 class Dog : public Animal {
-  Brain* brain_;
- 
-  public:
+ public:
   Dog();
+  Dog(const Dog& other);
+  Dog& operator=(const Dog& rhs);
   ~Dog();
-  
-  void makeSound();
-  
-  Brain* getBrainPtr();
+
+  void makeSound() const;
 };
 
-#endif  // CPP_EX00_INCLUDE_DOG_HPP_
+#endif  // CPP04_EX00_INCLUDE_DOG_HPP_

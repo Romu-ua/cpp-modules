@@ -1,6 +1,6 @@
 CXX			= c++
 CXXFLAGS	= -std=c++98 -pedantic-errors -Wall -Wextra -Werror
-TARGET		= ex01
+TARGET		= polymorphism
 
 SRCS		= src/main.cpp src/Animal.cpp src/Brain.cpp src/Cat.cpp src/Dog.cpp src/WrongAnimal.cpp src/WrongCat.cpp
 OBJS		= $(SRCS:.cpp=.o)

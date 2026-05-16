@@ -1,22 +1,22 @@
 // Copyright 2026 hyamamot
-#ifndef CPP_EX00_INCLUDE_CAT_HPP_
-#define CPP_EX00_INCLUDE_CAT_HPP_
+#ifndef CPP04_EX02_INCLUDE_CAT_HPP_
+#define CPP04_EX02_INCLUDE_CAT_HPP_
 
 #include <string>
-#include "include/Animal.hpp"
+#include "include/AAnimal.hpp"
 #include "include/Brain.hpp"
 
-class Cat : public Animal {
-  Brain* brain_;
-  
+class Cat : public AAnimal {
  public:
   Cat();
   Cat(const Cat& other);
+  Cat& operator=(const Cat& rhs);
   ~Cat();
 
-  Cat& operator=(const Cat& other);
+  void makeSound() const;
 
-  void makeSound();
+ private:
+  Brain* brain_;
 };
 
-#endif  // CPP_EX00_INCLUDE_CAT_HPP_
+#endif  // CPP04_EX02_INCLUDE_CAT_HPP_

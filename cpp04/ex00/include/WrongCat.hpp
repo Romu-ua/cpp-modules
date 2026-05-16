@@ -1,19 +1,18 @@
 // Copyright 2026 hyamamot
-#ifndef CPP_EX00_INCLUDE_WRONGCAT_HPP_
-#define CPP_EX00_INCLUDE_WRONGCAT_HPP_
+#ifndef CPP04_EX00_INCLUDE_WRONGCAT_HPP_
+#define CPP04_EX00_INCLUDE_WRONGCAT_HPP_
 
 #include <string>
 #include "include/WrongAnimal.hpp"
 
 class WrongCat : public WrongAnimal {
- protected:
-  std::string type_;
-
  public:
   WrongCat();
-  virtual ~WrongCat();
+  WrongCat(const WrongCat& other);
+  WrongCat& operator=(const WrongCat& rhs);
+  ~WrongCat();
 
-  void makeSound();
+  void makeSound() const;
 };
 
-#endif  // CPP_EX00_INCLUDE_WRONGCAT_HPP_
+#endif  // CPP04_EX00_INCLUDE_WRONGCAT_HPP_

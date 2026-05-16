@@ -1,19 +1,22 @@
 // Copyright 2026 hyamamot
-#ifndef CPP_EX00_INCLUDE_ANIMAL_HPP_
-#define CPP_EX00_INCLUDE_ANIMAL_HPP_
+#ifndef CPP04_EX01_INCLUDE_ANIMAL_HPP_
+#define CPP04_EX01_INCLUDE_ANIMAL_HPP_
 
 #include <string>
-#include "include/Brain.hpp"
 
 class Animal {
- protected:
-  std::string type_;
-
  public:
-  Animal(std::string type);
+  Animal();
+  explicit Animal(std::string type);
+  Animal(const Animal& other);
+  Animal& operator=(const Animal& rhs);
   virtual ~Animal();
 
-  virtual void makeSound();
+  std::string getType() const;
+  virtual void makeSound() const;
+
+ protected:
+  std::string type_;
 };
 
-#endif  // CPP_EX00_INCLUDE_ANIMAL_HPP_
+#endif  // CPP04_EX01_INCLUDE_ANIMAL_HPP_

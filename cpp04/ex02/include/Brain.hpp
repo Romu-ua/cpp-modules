@@ -1,15 +1,18 @@
 // Copyright 2026 hyamamot
-#ifndef CPP_EX01_INCLUDE_BRAIN_HPP_
-#define CPP_EX01_INCLUDE_BRAIN_HPP_
+#ifndef CPP04_EX02_INCLUDE_BRAIN_HPP_
+#define CPP04_EX02_INCLUDE_BRAIN_HPP_
 
 #include <string>
 
 class Brain {
-  std::string ideas[100];
-
  public:
   Brain();
+  Brain(const Brain& other);
+  Brain& operator=(const Brain& rhs);
   ~Brain();
+
+ private:
+  std::string ideas_[100];
 };
 
-#endif  // CPP_EX01_INCLUDE_BRAIN_HPP_
+#endif  // CPP04_EX02_INCLUDE_BRAIN_HPP_
