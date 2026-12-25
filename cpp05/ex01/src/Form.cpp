@@ -4,78 +4,92 @@
 #include "include/Form.hpp"
 #include "include/Bureaucrat.hpp"
 
+Form::Form()
+  : name_("default"),
+    is_signed_(false),
+    signed_grade_(150),
+    exec_grade_(150) {
+  std::cout << "Form: default constructor" << std::endl;
+}
+
 Form::Form(std::string name, int signed_grade, int exec_grade)
   : name_(name),
     is_signed_(false),
     signed_grade_(signed_grade),
     exec_grade_(exec_grade) {
-  std::cout << "Form constructor" << std::endl;
-  if (signed_grade < 1 || exec_grade < 1) {
-    throw GradeTooLowException(name_, is_signed_, signed_grade_, exec_grade_);
-  } else if (signed_grade > 150 || exec_grade > 150) {
-    throw GradeTooHighException(name_, is_signed_, signed_grade_, exec_grade_);
+  std::cout << "Form: constructor with argument" << std::endl;
+  if (signed_grade_ < 1) {
+      throw GradeTooHighException();
+  } else if (signed_grade_ > 150) {
+    throw GradeTooLowException();
+  }
+
+  if (exec_grade_ < 1) {
+      throw GradeTooHighException();
+  } else if (exec_grade_ > 150) {
+    throw GradeTooLowException();
   }
 }
 
+Form::Form(const Form& other)
+  : name_(other.name_),
+    is_signed_(other.is_signed_),
+    signed_grade_(other.signed_grade_),
+    exec_grade_(other.exec_grade_) {
+  std::cout << "Form: copy constructor" << std::endl;
+}
+
+Form& Form::operator=(const Form& rhs) {
+  std::cout << "Form: copy assignment operator" << std::endl;
+  if (this != &rhs) {
+    is_signed_ = rhs.is_signed_;
+  }
+  return *this;
+}
+
+Form::~Form() {
+  std::cout << "Form: destructor" << std::endl;
+}
 
 std::string Form::getName() const {
   return name_;
 }
 
-// Formのgradeの方が高いのでHighを返すのかな？
+bool Form::getIsSigned() const {
+  return is_signed_;
+}
+
+int Form::getSignedGrade() const {
+  return signed_grade_;
+}
+
+int Form::getExecGrade() const {
+  return exec_grade_;
+}
+
 void Form::beSigned(Bureaucrat& b) {
   if (signed_grade_ >= b.getGrade()) {
     is_signed_ = true;
   } else {
-    throw GradeTooHighException(name_, is_signed_, signed_grade_, exec_grade_);
+    throw GradeTooLowException();
   }
-} 
+}
 
-// 例外クラス
-Form::GradeTooHighException::GradeTooHighException(
-  std::string name,
-  bool is_signed,
-  int signed_grade,
-  int exec_grade)
-  : name_(name),
-    is_signed_(is_signed),
-    signed_grade_(signed_grade),
-    exec_grade_(exec_grade) {
-  std::cout << "GradeTooHighException constrcutor" << std::endl;
+Form::GradeTooHighException::GradeTooHighException() {
+  std::cout << "GradeTooHighException: constrcutor" << std::endl;
 }
 
 Form::GradeTooHighException::~GradeTooHighException() throw() {
-  std::cout << "GradeTooHighException destructor" << std::endl;
+  std::cout << "GradeTooHighException: destructor" << std::endl;
 }
 
 const char* Form::GradeTooHighException::what() const throw() {
-  return "Form grade too high";
-}
-
-std::ostream& operator<<(
-  std::ostream& os,
-  const Form::GradeTooHighException& rhs) {
-  os << rhs.name_
-     << ", Form is singed "
-     << rhs.is_signed_
-     << ", Form signed grade "
-     << rhs.signed_grade_
-     << ", exec grade "
-     << rhs.exec_grade_; 
-  return os;
+  return "grade too high";
 }
 
 
-Form::GradeTooLowException::GradeTooLowException(
-  std::string name,
-  bool is_signed,
-  int signed_grade,
-  int exec_grade)
-  : name_(name),
-    is_signed_(is_signed),
-    signed_grade_(signed_grade),
-    exec_grade_(exec_grade) {
-  std::cout << "GradeTooLowException constrcutor" << std::endl;
+Form::GradeTooLowException::GradeTooLowException() {
+  std::cout << "GradeTooLowException: constrcutor" << std::endl;
 }
 
 Form::GradeTooLowException::~GradeTooLowException() throw() {
@@ -83,18 +97,18 @@ Form::GradeTooLowException::~GradeTooLowException() throw() {
 }
 
 const char* Form::GradeTooLowException::what() const throw() {
-  return "Form grade too low";
+  return "grade too low";
 }
 
 std::ostream& operator<<(
   std::ostream& os,
-  const Form::GradeTooLowException& rhs) {
-  os << rhs.name_
+  const Form& rhs) {
+  os << rhs.getName()
      << ", Form is singed "
-     << rhs.is_signed_
+     << rhs.getIsSigned()
      << ", Form signed grade "
-     << rhs.signed_grade_
+     << rhs.getSignedGrade()
      << ", exec grade "
-     << rhs.exec_grade_; 
+     << rhs.getExecGrade();
   return os;
 }

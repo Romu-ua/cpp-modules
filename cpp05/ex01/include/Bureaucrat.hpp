@@ -4,51 +4,43 @@
 
 #include <string>
 #include <exception>
-#include "include/Form.hpp"
 
 class Form;
 
 class Bureaucrat {
-  const std::string name_;
-  int grade_;
-
  public:
+  Bureaucrat();
   Bureaucrat(std::string name, int grade);
-  
+  Bureaucrat(const Bureaucrat& other);
+  Bureaucrat& operator=(const Bureaucrat& rhs);
+  ~Bureaucrat();
+
   std::string getName() const;
   int getGrade() const;
 
   void incrementGrade();
   void decrementGrade();
-
   void signForm(Form& form);
 
   class GradeTooHighException : public std::exception {
-    const std::string name_;
-    int grade_;
-
    public:
-    GradeTooHighException(const std::string name, int grade);
+    GradeTooHighException();
     ~GradeTooHighException() throw();
-
     const char* what() const throw();
-    friend std::ostream& operator<<(
-      std::ostream& os,
-      const GradeTooHighException& rhs);
   };
 
   class GradeTooLowException : public std::exception {
-    const std::string name_;
-    int grade_;
-
    public:
-    GradeTooLowException(const std::string name, int grade);
+    GradeTooLowException();
     ~GradeTooLowException() throw();
     const char* what() const throw();
-    friend std::ostream& operator<<(
-      std::ostream& os,
-      const GradeTooLowException& rhs);
   };
+
+ private:
+  const std::string name_;
+  int grade_;
 };
+
+std::ostream& operator<<(std::ostream& os, const Bureaucrat& bureaucrat);
 
 #endif  // CPP05_EX01_INCLUDE_BUREAUCRAT_HPP_

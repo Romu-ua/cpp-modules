@@ -2,16 +2,37 @@
 #include <iostream>
 #include <string>
 #include "include/Bureaucrat.hpp"
-#include "include/Form.hpp"
+#include "include/AForm.hpp"
+
+Bureaucrat::Bureaucrat() : name_("default"), grade_(150) {
+  std::cout << "Bureaucrat: default constructor" << std::endl;
+}
 
 Bureaucrat::Bureaucrat(std::string name, int grade)
   : name_(name), grade_(grade) {
-  std::cout << "Bureaucrat constructor" << std::endl;
+  std::cout << "Bureaucrat: constructor with argument" << std::endl;
   if (grade_ < 1) {
-    throw GradeTooHighException(name_, grade_);
+    throw GradeTooHighException();
   } else if (grade_ > 150) {
-    throw GradeTooLowException(name_, grade_);
+    throw GradeTooLowException();
   }
+}
+
+Bureaucrat::Bureaucrat(const Bureaucrat& other)
+  : name_(other.name_), grade_(other.grade_) {
+  std::cout << "Bureaucrat: copy constructor" << std::endl;
+}
+
+Bureaucrat& Bureaucrat::operator=(const Bureaucrat& rhs) {
+  std::cout << "Bureaucrat: copy assignment operator" << std::endl;
+  if (this != &rhs) {
+    grade_ = rhs.grade_;
+  }
+  return *this;
+}
+
+Bureaucrat::~Bureaucrat() {
+  std::cout << "Bureaucrat: destructor" << std::endl;
 }
 
 std::string Bureaucrat::getName() const {
@@ -23,74 +44,66 @@ int Bureaucrat::getGrade() const {
 }
 
 void Bureaucrat::incrementGrade() {
-  --grade_;
-  if (grade_ < 1) {
-    throw GradeTooHighException(name_, grade_);
+  if (grade_ <= 1) {
+    throw GradeTooHighException();
   }
+  --grade_;
 }
 
 void Bureaucrat::decrementGrade() {
+  if (grade_ >= 150) {
+    throw GradeTooLowException();
+  }
   ++grade_;
-  if (grade_ > 150) {
-    throw GradeTooLowException(name_, grade_);
-  }
 }
 
-void Bureaucrat::signForm(Form& form) {
+void Bureaucrat::signForm(AForm& AForm) {
   try {
-    form.beSigned(*this);
-  } catch (Form::GradeTooLowException& e) {
-    std::cout << name_ << " coundn't sign " << form.getName() << " because bureaucrat low grade" << std::endl;
-    return;
+    AForm.beSigned(*this);
+    std::cout << name_ << " signed " << AForm.getName() << std::endl;
+  } catch (std::exception& e) {
+    std::cout << name_ << " couldn't sign " << AForm.getName()
+              << " because " << e.what() << std::endl;
   }
-  std::cout << name_ << " signed " << form.getName() << std::endl;
 }
 
-// 例外クラス GradeTooHighExceptionの定義
-Bureaucrat::GradeTooHighException::GradeTooHighException(const std::string name, int grade) 
-  : name_(name), grade_(grade) {
-    std::cout << "GradeToolHighException constructor" << std::endl;
+void Bureaucrat::executeForm(AForm const & form) const {
+  try {
+    form.execute(*this);
+    std::cout << name_ << " executed " << form.getName() << std::endl;
+  } catch (std::exception& e) {
+    std::cout << e.what() << std::endl;
+  }
+}
+
+Bureaucrat::GradeTooHighException::GradeTooHighException() {
+  std::cout << "GradeTooHighException: default constructor" << std::endl;
 }
 
 Bureaucrat::GradeTooHighException::~GradeTooHighException() throw() {
-  std::cout << "GradeTooHighException destructor" << std::endl;
+  std::cout << "GradeTooHighException: destructor" << std::endl;
 }
 
-// whatがnoexceptなのは定義より。
-// 理由は、例外処理中の例外を外に出さないため
-// これはオーバーライドしなくても良いが、基本はこれなので、レビューで注意されたら消す。
 const char* Bureaucrat::GradeTooHighException::what() const throw() {
-  return "grade too high";
+  return "Grade is too high";
 }
 
-std::ostream& operator<<(
-  std::ostream& os,
-  const Bureaucrat::GradeTooHighException& rhs) {
-  os << rhs.name_ << ", bureaucrat grade " << rhs.grade_;
-  return os;
-}
-
-
-// 例外クラス GradeToolLowException
-Bureaucrat::GradeTooLowException::GradeTooLowException(const std::string name, int grade) 
-  : name_(name), grade_(grade) {
-    std::cout << "GradeToolLowException constructor" << std::endl;
+Bureaucrat::GradeTooLowException::GradeTooLowException() {
+    std::cout << ":GradeTooLowException: default constructor" << std::endl;
 }
 
 Bureaucrat::GradeTooLowException::~GradeTooLowException() throw() {
-  std::cout << "GradeTooLowException destructor" << std::endl;
+  std::cout << "GradeTooLowException: destructor" << std::endl;
 }
 
-// whatがnoexceptなのは定義より。
-// 理由は、例外処理中の例外を外に出さないため
-// これはオーバーライドしなくても良いが、基本はこれなので、レビューで注意されたら消す。
 const char* Bureaucrat::GradeTooLowException::what() const throw() {
-  return "grade too low";
+  return "Grade is too low";
 }
 
-std::ostream& operator<<(
-  std::ostream& os,
-  const Bureaucrat::GradeTooLowException& rhs) {
-  os << rhs.name_ << ", bureaucrat grade " << rhs.grade_;
+std::ostream& operator<<(std::ostream& os, const Bureaucrat& bureaucrat) {
+  os << bureaucrat.getName()
+     << ", bureaucrat grade "
+     << bureaucrat.getGrade()
+     << ".";
   return os;
 }

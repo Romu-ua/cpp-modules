@@ -1,6 +1,6 @@
 CXX			= c++
-CXXFLAGS	= -std=c++98 -pedantic-errors -Wall -Wextra -Werror
-TARGET		= ex00
+CXXFLAGS	= -std=c++98 -pedantic-errors -Wall -Wextra -Werror -Weffc++
+TARGET		= bureaucrat
 
 SRCS		= src/main.cpp src/Bureaucrat.cpp
 OBJS		= $(SRCS:.cpp=.o)

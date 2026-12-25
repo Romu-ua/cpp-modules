@@ -1,8 +1,12 @@
 CXX			= c++
 CXXFLAGS	= -std=c++98 -pedantic-errors -Wall -Wextra -Werror
-TARGET		= ex01
+TARGET		= bureaucrat
 
-SRCS		= src/main.cpp src/Bureaucrat.cpp src/Form.cpp
+SRCS		= src/main.cpp src/Bureaucrat.cpp src/AForm.cpp \
+			  src/ShrubberyCreationForm.cpp \
+			  src/RobotomyRequestForm.cpp \
+			  src/PresidentialPardonForm.cpp
+
 OBJS		= $(SRCS:.cpp=.o)
 INCLUDES	= -I.
 LIBS		=
