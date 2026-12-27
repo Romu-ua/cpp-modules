@@ -1,3 +1,4 @@
+// Copyright 2026 hyamamot
 #ifndef CPP06_EXOO_INCLUDE_SCALARCONVERTER_HPP_
 #define CPP06_EXOO_INCLUDE_SCALARCONVERTER_HPP_
 
@@ -20,6 +21,5 @@ class ScalarConverter {
   ScalarConverter& operator=(const ScalarConverter& rhs);
   ~ScalarConverter();
 };
-
 
 #endif // CPP06_EXOO_INCLUDE_SCALARCONVERTER_HPP_

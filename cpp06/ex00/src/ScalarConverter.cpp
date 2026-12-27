@@ -1,5 +1,4 @@
 // Copyright 2026 hyamamot
-
 #include <iostream>
 #include <string>
 #include <cstdlib>
@@ -54,17 +53,19 @@ Type detectType(const char *begin, const char* endptr) {
   return INVALID;
 }
 
-// 整数へのキャストでは小数部が落ちるため、両端の手前まで変換できる。
 bool isInCharRange(double val) {
-  return CHAR_MIN - 1.0 < val && val < CHAR_MAX + 1.0;
+  return static_cast<double>(CHAR_MIN) - 1.0 < val
+      && val < static_cast<double>(CHAR_MAX) + 1.0;
 }
 
-bool isInINTRange(double val) {
-  return INT_MIN - 1.0 < val && val < INT_MAX + 1.0;
+bool isInIntRange(double val) {
+  return static_cast<double>(INT_MIN) - 1.0 < val
+      && val < static_cast<double>(INT_MAX) + 1.0;
 }
 
 bool isInFloatRange(double val) {
-  return -FLT_MAX <= val && val <= FLT_MAX;
+  const double limit = static_cast<double>(FLT_MAX);
+  return -limit <= val && val <= limit;
 }
 
 void printChar(double val) {
@@ -82,7 +83,7 @@ void printChar(double val) {
 }
 
 void printInt(double val) {
-  if (isInINTRange(val)) {
+  if (isInIntRange(val)) {
     std::cout << "int: " << static_cast<int>(val) << std::endl;
   } else {
     std::cout << "int: impossible" << std::endl;
@@ -131,13 +132,12 @@ void ScalarConverter::convert(std::string& str) {
     return;
   }
 
-  // charの処理
   if (str.size() == 1 && (str[0] < '0' || str[0] > '9')) {
-    char c = str[0];
-    printChar(c);
-    printInt(static_cast<int>(c));
-    printFloat(static_cast<float>(c));
-    printDouble(static_cast<double>(c));
+    const double val = static_cast<double>(str[0]);
+    printChar(val);
+    printInt(val);
+    printFloat(val);
+    printDouble(val);
     return;
   }
 
@@ -150,10 +150,12 @@ void ScalarConverter::convert(std::string& str) {
     return;
   }
 
-  if (type == INT && isInINTRange(val)) {
-    val = static_cast<int>(val);
+  if (type == INT && isInIntRange(val)) {
+    const int i = static_cast<int>(val);
+    val = static_cast<double>(i);
   } else if (type == FLOAT && isInFloatRange(val)) {
-    val = static_cast<float>(val);
+    const float f = static_cast<float>(val);
+    val = static_cast<double>(f);
   }
 
   printChar(val);

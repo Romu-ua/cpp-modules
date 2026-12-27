@@ -1,5 +1,5 @@
 CXX			= c++
-CXXFLAGS	= -std=c++98 -pedantic-errors -Wall -Wextra -Werror
+CXXFLAGS	= -std=c++98 -pedantic-errors -Wall -Wextra -Werror -fsanitize=float-cast-overflow
 TARGET		= conversion
 
 SRCS		= src/main.cpp src/ScalarConverter.cpp
