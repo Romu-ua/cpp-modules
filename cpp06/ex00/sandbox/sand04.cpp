@@ -3,7 +3,7 @@
 #include <string>
 #include <stdlib.h>
 #include <iomanip>
-
+#include <limits>
 
 class ScalarConverter {
  public:
@@ -67,4 +67,14 @@ int main(int argc, char *argv[]) {
 
   std::string str = argv[1];
   ScalarConverter::convert(str);
+
+  // intはinfを持っていない
+  std::cout << std::boolalpha;
+  std::cout << std::numeric_limits<char>::has_infinity << std::endl;
+  std::cout << std::numeric_limits<int>::has_infinity << std::endl;
+  std::cout << std::numeric_limits<float>::has_infinity << std::endl;
+  std::cout << std::numeric_limits<double>::has_infinity << std::endl;
+
+  std::cout << static_cast<char>(2.3) << std::endl;
+  
 }
