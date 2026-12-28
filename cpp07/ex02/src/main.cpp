@@ -1,8 +1,7 @@
 // Copyright 2026 hyamamot
 #include <iostream>
 #include <string>
-#include "include/Array.hpp"
-#include "include/Array.tpp"
+#include "Array.hpp"
 
 int main() {
   Array<int> array1;
@@ -26,6 +25,4 @@ int main() {
 
   const Array<double> array4(42.0);
   std::cout << "array4[0]: " << array4[0] << std::endl;
-
-  
 }

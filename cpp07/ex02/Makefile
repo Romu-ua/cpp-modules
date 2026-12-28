@@ -4,7 +4,7 @@ TARGET		= array
 
 SRCS		= src/main.cpp
 OBJS		= $(SRCS:.cpp=.o)
-INCLUDES	= -I.
+INCLUDES	= -Iinclude
 LIBS		=
 
 all: $(TARGET)

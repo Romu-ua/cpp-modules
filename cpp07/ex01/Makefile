@@ -12,6 +12,8 @@ all: $(TARGET)
 $(TARGET): $(OBJS)
 	$(CXX) $(OBJS) $(LIBS) -o $(TARGET)
 
+$(OBJS): include/iter.hpp
+
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
 

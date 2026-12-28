@@ -1,22 +1,19 @@
 // Copyrithg 2026 hyamamot
-#include "include/Array.hpp"
+#include <exception>
 #include <cstddef>
 
-template <typename T>
-Array<T>::Array() : array_(NULL), size_(0) {
-  std::cout << "Array: default constructor" << std::endl;
-}
+#include "Array.hpp"
 
 template <typename T>
-Array<T>::Array(unsigned int n) : array_(new T[n]()), size_(n) {
-  std::cout << "Array: constructor with unsigned n" << std::endl;
-}
+Array<T>::Array() : array_(NULL), size_(0) {}
+
+template <typename T>
+Array<T>::Array(unsigned int n) : array_(new T[n]()), size_(n) {}
 
 template <typename T>
 Array<T>::Array(const Array& other) {
-  std::cout << "Array: Copy constructor" << std::endl;
   array_ = new T[other.size()];
-  for (size_t i = 0; i < other.size(); ++i) {
+  for (std::size_t i = 0; i < other.size(); ++i) {
     array_[i] = other.array_[i];
   }
   size_ = other.size_;
@@ -28,7 +25,7 @@ Array<T>& Array<T>::operator=(const Array& other) {
     delete [] array_;
     size_ = other.size();
     array_ = new T[other.size()];
-    for (size_t i = 0; i < other.size(); ++i) {
+    for (std::size_t i = 0; i < other.size(); ++i) {
       array_[i] = other.array_[i];
     }
   }
@@ -37,12 +34,11 @@ Array<T>& Array<T>::operator=(const Array& other) {
 
 template <typename T>
 Array<T>::~Array() {
-  std::cout << "Array destrctor" << std::endl;
-    delete [] array_;
+  delete [] array_;
 }
 
 template <typename T>
-T&  Array<T>::operator[](size_t index) {
+T&  Array<T>::operator[](std::size_t index) {
   if (index >= size_) {
     throw std::exception();
   }
@@ -50,7 +46,7 @@ T&  Array<T>::operator[](size_t index) {
 }
 
 template <typename T>
-const T&  Array<T>::operator[](size_t index) const {
+const T&  Array<T>::operator[](std::size_t index) const {
   if (index >= size_) {
     throw std::exception();
   }
@@ -58,6 +54,6 @@ const T&  Array<T>::operator[](size_t index) const {
 }
 
 template <typename T>
-size_t Array<T>::size() const {
+std::size_t Array<T>::size() const {
   return size_;
 }
