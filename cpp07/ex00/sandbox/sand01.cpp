@@ -111,6 +111,7 @@ struct is_pointer<T*> {
 
 
 
+
 int main() {
   // 1. 関数テンプレート
   std::cout << "1. ---" << std::endl;

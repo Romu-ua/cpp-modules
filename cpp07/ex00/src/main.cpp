@@ -21,18 +21,16 @@ int main() {
   std::cout << "min(c, d) = " << ::min(c, d) << std::endl;
   std::cout << "max(c, d) = " << ::max(c, d) << std::endl;
 
+  std::cout << std::endl;
   std::cout << "[swap test]" << std::endl;
   a = 42;
   b = 24;
-
-  std::cout << std::endl;
 
   std::cout << "a: " << a << " b: " << b << std::endl;
   ::swap<int>(a, b);
   std::cout << "a: " << a << " b: " << b << std::endl;
 
   std::cout << std::endl;
-
   std::cout << "[min, max test]" << std::endl;
   int x = 5;
   int y = 6;

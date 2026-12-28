@@ -13,7 +13,6 @@ int main() {
   const std::string str = "hello";
   iter(str.c_str(), 5, func);
 
-
   const int const_array[5] = {0};
   iter(const_array, 5, func);
 }

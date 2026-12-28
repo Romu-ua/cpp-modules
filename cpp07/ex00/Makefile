@@ -1,6 +1,6 @@
-CXX= c++
+CXX			= c++
 CXXFLAGS	= -std=c++98 -Wall -Wextra -Werror
-TARGET		= ex00
+TARGET		= whatever
 
 SRCS		= src/main.cpp
 OBJS		= $(SRCS:.cpp=.o)

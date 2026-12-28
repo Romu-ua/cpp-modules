@@ -118,7 +118,7 @@ void ScalarConverter::convert(std::string& str) {
     return;
   }
 
-  if (str == "+inf" || str == "+inff") {
+  if (str == "+inf" || str == "+inff" || str == "inf" || str == "inff") {
     std::cout << "char: impossible" << std::endl;
     std::cout << "int: impossible" << std::endl;
     std::cout << "float: +inff" << std::endl;

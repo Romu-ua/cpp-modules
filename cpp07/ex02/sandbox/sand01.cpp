@@ -76,8 +76,22 @@ int main() {
   //}
   //std::cout << std::endl;
 
-  Array<int> array1;
-  Array<int> array2(42);
+  //Array<int> array1;
+  //Array<int> array2(42);
 
-  array1 = array2;
+  //array1 = array2;
+
+  //int* a = new int();
+  //std::cout << "a: " <<  a << std::endl;
+  //std::cout << "*a: " <<  *a << std::endl;
+
+  int* array = new int[5];
+  array[0] = 10;
+  array[1] = 20;
+  delete [] array;
+
+  int* a = new int[5];
+  int* b = new int[5]();
+  std::cout << *a << std::endl;
+  std::cout << *b << std::endl;
 }

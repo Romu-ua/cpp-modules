@@ -23,4 +23,9 @@ int main() {
   } catch (std::exception& e) {
     std::cout << e.what() << std::endl;
   }
+
+  const Array<double> array4(42.0);
+  std::cout << "array4[0]: " << array4[0] << std::endl;
+
+  
 }
