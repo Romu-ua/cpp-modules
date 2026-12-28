@@ -1,5 +1,5 @@
 CXX			= c++
-CXXFLAGS	= -std=c++98 -Wall -Wextra -Werror
+CXXFLAGS	= -std=c++98 -pedantic-errors -Wall -Wextra -Werror
 TARGET		= iter
 
 SRCS		= src/main.cpp
